@@ -2,14 +2,14 @@
 	"schemaVersion": 1,
 	"id": "shiftclicktotem",
 	"version": "${version}",
-	"name": "Shift Click Totem Project",
+	"name": "Shift Click Totem",
 	"description": "Allows for shift click to offhand totems",
 	"authors": [
 		"thelemur55"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/lemur5054/ShiftClickTotem",
+		"sources": "https://github.com/lemur5054/ShiftClickTotem"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/shiftclicktotem/totem.png",
@@ -17,15 +17,15 @@
 	"entrypoints": {
 		"main": [
 			"com.example.ShiftClickTotem"
-		],
-		"client": [
-			"com.example.client.ShiftClickTotemClient"
 		]
 	},
+	"mixins": [
+		"shiftclicktotem.mixins.json"
+	],
 	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.2",
-		"java": ">=25",
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
 		"fabric-api": "*"
 	}
 }

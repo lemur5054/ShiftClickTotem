@@ -30,7 +30,7 @@ public class TotemShiftClickMixin {
                     offhandSlot.set(stack.copy());
                     stack.setCount(0); // Remove from original slot
 
-                    // Tell the game the move was successful
+                    // Return empty to signal the move was handled
                     cir.setReturnValue(ItemStack.EMPTY);
                 }
             }
