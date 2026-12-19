@@ -1,31 +1,35 @@
+
 {
 	"schemaVersion": 1,
 	"id": "shiftclicktotem",
 	"version": "${version}",
 	"name": "Shift Click Totem",
-	"description": "Allows for shift click to offhand totems",
+	"description": "Automatically moves a Totem of Undying into the offhand when shift-clicked in the player's inventory. Supports Survival and Creative inventory screens.",
 	"authors": [
 		"thelemur55"
 	],
 	"contact": {
 		"homepage": "https://github.com/lemur5054/ShiftClickTotem",
-		"sources": "https://github.com/lemur5054/ShiftClickTotem"
+		"sources": "https://github.com/lemur5054/ShiftClickTotem",
+		"issues": "https://github.com/lemur5054/ShiftClickTotem/issues"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/shiftclicktotem/totem.png",
-	"environment": "*",
+	"icon": "assets/shiftclicktotem/totem-icon.png",
+	"environment": "client",
 	"entrypoints": {
-		"main": [
-			"com.example.ShiftClickTotem"
+		"client": [
+			"com.example.shiftclicktotem.client.ShiftClickTotemClient"
 		]
 	},
 	"mixins": [
-		"shiftclicktotem.mixins.json"
+		{
+			"config": "shiftclicktotem.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
-		"fabricloader": ">=0.16.0",
+		"fabricloader": ">=0.20.1",
 		"minecraft": "~1.21.11",
-		"java": ">=21",
-		"fabric-api": "*"
+		"java": ">=21"
 	}
 }
