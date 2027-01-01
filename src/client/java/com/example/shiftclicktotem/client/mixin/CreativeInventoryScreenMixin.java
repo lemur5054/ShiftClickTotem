@@ -1,8 +1,6 @@
-
 package com.example.shiftclicktotem.client.mixin;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -23,13 +21,13 @@ public abstract class CreativeInventoryScreenMixin {
             cancellable = true
     )
     private void shiftClickTotemCreative(
-            SlotWidget slotWidget,
+            Slot slot,
             int slotId,
-            int button,
+            int buttonNum,
             ContainerInput containerInput,
             CallbackInfo ci
     ) {
-        if (containerInput != ContainerInput.QUICK_MOVE || slotWidget == null) {
+        if (containerInput != ContainerInput.QUICK_MOVE || slot == null) {
             return;
         }
 
@@ -38,8 +36,6 @@ public abstract class CreativeInventoryScreenMixin {
         if (minecraft.player == null || minecraft.gameMode == null) {
             return;
         }
-
-        Slot slot = slotWidget.slot();
 
         if (!(slot instanceof CreativeSlotWrapperAccessor accessor)) {
             return;

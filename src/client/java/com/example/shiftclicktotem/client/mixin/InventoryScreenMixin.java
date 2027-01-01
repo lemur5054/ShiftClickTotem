@@ -2,7 +2,7 @@
 package com.example.shiftclicktotem.client.mixin;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -30,13 +30,13 @@ public abstract class InventoryScreenMixin {
             cancellable = true
     )
     private void shiftClickTotem(
-            SlotWidget slotWidget,
+            Slot slot,
             int slotId,
-            int button,
+            MouseButtonEvent mouseButtonEvent,
             ContainerInput containerInput,
             CallbackInfo ci
     ) {
-        if (containerInput != ContainerInput.QUICK_MOVE || slotWidget == null) {
+        if (containerInput != ContainerInput.QUICK_MOVE) {
             return;
         }
 
@@ -50,9 +50,7 @@ public abstract class InventoryScreenMixin {
             return;
         }
 
-        Slot slot = slotWidget.slot();
-
-        if (slot.index < InventoryMenu.INV_SLOT_START
+        if (slot == null || slot.index < InventoryMenu.INV_SLOT_START
                 || slot.index >= InventoryMenu.SHIELD_SLOT) {
             return;
         }
