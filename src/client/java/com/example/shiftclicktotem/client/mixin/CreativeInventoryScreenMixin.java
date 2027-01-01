@@ -2,6 +2,7 @@
 package com.example.shiftclicktotem.client.mixin;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -22,13 +23,13 @@ public abstract class CreativeInventoryScreenMixin {
             cancellable = true
     )
     private void shiftClickTotemCreative(
-            Slot slot,
+            SlotWidget slotWidget,
             int slotId,
             int button,
             ContainerInput containerInput,
             CallbackInfo ci
     ) {
-        if (containerInput != ContainerInput.QUICK_MOVE || slot == null) {
+        if (containerInput != ContainerInput.QUICK_MOVE || slotWidget == null) {
             return;
         }
 
@@ -38,12 +39,12 @@ public abstract class CreativeInventoryScreenMixin {
             return;
         }
 
-        // Only handle slots wrapped for the Creative Inventory tab.
+        Slot slot = slotWidget.slot();
+
         if (!(slot instanceof CreativeSlotWrapperAccessor accessor)) {
             return;
         }
 
-        // Get the actual underlying player inventory slot.
         Slot target = accessor.shiftclicktotem$getTarget();
 
         if (target.index < InventoryMenu.INV_SLOT_START
@@ -57,12 +58,10 @@ public abstract class CreativeInventoryScreenMixin {
 
         InventoryMenu inventoryMenu = minecraft.player.inventoryMenu;
 
-        // Preserve vanilla behaviour if the offhand is occupied.
         if (inventoryMenu.getSlot(InventoryMenu.SHIELD_SLOT).hasItem()) {
             return;
         }
 
-        // Perform the offhand swap through the real inventory menu.
         inventoryMenu.clicked(
                 target.index,
                 40,

@@ -2,6 +2,7 @@
 package com.example.shiftclicktotem.client.mixin;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -29,13 +30,13 @@ public abstract class InventoryScreenMixin {
             cancellable = true
     )
     private void shiftClickTotem(
-            Slot slot,
+            SlotWidget slotWidget,
             int slotId,
             int button,
             ContainerInput containerInput,
             CallbackInfo ci
     ) {
-        if (containerInput != ContainerInput.QUICK_MOVE) {
+        if (containerInput != ContainerInput.QUICK_MOVE || slotWidget == null) {
             return;
         }
 
@@ -49,7 +50,9 @@ public abstract class InventoryScreenMixin {
             return;
         }
 
-        if (slot == null || slot.index < InventoryMenu.INV_SLOT_START
+        Slot slot = slotWidget.slot();
+
+        if (slot.index < InventoryMenu.INV_SLOT_START
                 || slot.index >= InventoryMenu.SHIELD_SLOT) {
             return;
         }
@@ -58,12 +61,10 @@ public abstract class InventoryScreenMixin {
             return;
         }
 
-        // If the offhand is occupied, let vanilla handle the shift-click.
         if (menu.slots.get(InventoryMenu.SHIELD_SLOT).hasItem()) {
             return;
         }
 
-        // Send a normal server-synchronised offhand swap.
         minecraft.gameMode.handleContainerInput(
                 menu.containerId,
                 slot.index,

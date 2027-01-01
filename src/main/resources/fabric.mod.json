@@ -4,6 +4,7 @@
 	"id": "shiftclicktotem",
 	"version": "${version}",
 	"name": "Shift Click Totem",
+	"icon": "icon.png",
 	"description": "Automatically moves a Totem of Undying into the offhand when shift-clicked in the player's inventory. Supports Survival and Creative inventory screens.",
 	"authors": [
 		"thelemur55"
@@ -14,13 +15,7 @@
 		"issues": "https://github.com/lemur5054/ShiftClickTotem/issues"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/shiftclicktotem/totem-icon.png",
 	"environment": "client",
-	"entrypoints": {
-		"client": [
-			"com.example.shiftclicktotem.client.ShiftClickTotemClient"
-		]
-	},
 	"mixins": [
 		{
 			"config": "shiftclicktotem.client.mixins.json",

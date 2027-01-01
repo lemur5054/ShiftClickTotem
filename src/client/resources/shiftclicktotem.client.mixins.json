@@ -1,11 +1,12 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.example.shiftclicktotem.mixin",
+  "package": "com.example.shiftclicktotem.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "InventoryScreenMixin",
-    "CreativeInventoryScreenMixin"
+    "CreativeInventoryScreenMixin",
+    "CreativeSlotWrapperAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
