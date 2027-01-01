@@ -45,7 +45,7 @@ java {
 }
 
 jar {
-	archiveFileName = "ShiftClickTotem-${project.version}+${project.minecraft_version}.jar"
+	archiveFileName = "ShiftClickTotem-${project.version}+26.1.x.jar"
 
 	from("LICENSE") {
 		rename { "${it}_ShiftClickTotem" }
@@ -53,7 +53,7 @@ jar {
 }
 
 tasks.named("sourcesJar") {
-	archiveFileName = "ShiftClickTotem-${project.version}+${project.minecraft_version}-sources.jar"
+	archiveFileName = "ShiftClickTotem-${project.version}+26.1.x-sources.jar"
 }
 
 publishing {
