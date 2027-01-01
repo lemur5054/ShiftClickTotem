@@ -1,8 +1,6 @@
-
 package com.example.shiftclicktotem.client.mixin;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -32,7 +30,7 @@ public abstract class InventoryScreenMixin {
     private void shiftClickTotem(
             Slot slot,
             int slotId,
-            MouseButtonEvent mouseButtonEvent,
+            int buttonNum,
             ContainerInput containerInput,
             CallbackInfo ci
     ) {
