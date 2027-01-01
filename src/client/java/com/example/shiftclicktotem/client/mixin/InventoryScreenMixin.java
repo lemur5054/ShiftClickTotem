@@ -1,9 +1,10 @@
+
 package com.example.shiftclicktotem.client.mixin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Items;
@@ -31,10 +32,10 @@ public abstract class InventoryScreenMixin {
             Slot slot,
             int slotId,
             int buttonNum,
-            ContainerInput containerInput,
+            ClickType clickType,
             CallbackInfo ci
     ) {
-        if (containerInput != ContainerInput.QUICK_MOVE) {
+        if (clickType != ClickType.QUICK_MOVE) {
             return;
         }
 
@@ -61,11 +62,11 @@ public abstract class InventoryScreenMixin {
             return;
         }
 
-        minecraft.gameMode.handleContainerInput(
+        minecraft.gameMode.handleInventoryMouseClick(
                 menu.containerId,
                 slot.index,
                 40,
-                ContainerInput.SWAP,
+                ClickType.SWAP,
                 minecraft.player
         );
 
